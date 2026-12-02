@@ -3,7 +3,7 @@ Helper class for working with lvpyio sets.
 """
 from pathlib import Path
 from typing import Any
-import warnings
+import logging
 
 from PIL import Image
 
@@ -272,7 +272,7 @@ class LVSet(): # numpydoc ignore=SA01
             # stop after too many iterations to avoid infinite loops
             iteration += 1
             if iteration > max_iteration:
-                warnings.warn(f"Reached maximum iteration ({max_iteration}) while searching for experiment set. Stopping search.")
+                logging.warning(f"Reached maximum iteration ({max_iteration}) while searching for experiment set. Stopping search.")
                 break
         return None
     
@@ -336,13 +336,13 @@ class LVSet(): # numpydoc ignore=SA01
         """
         experiment = self.get_experiment()
         if experiment is None:
-            warnings.warn(f"No experiment set found for {self.set_file}. Cannot retrieve calibration.")
+            logging.warning(f"No experiment set found for {self.set_file}. Cannot retrieve calibration.")
             return None
 
         # get calibration file
         calibration_file = experiment.set_file.with_suffix("") / "Properties" / "Calibration" / "Calibration.xml"
         if not calibration_file.exists():
-            warnings.warn(f"Calibration file {calibration_file} does not exist. Cannot retrieve calibration.")
+            logging.warning(f"Calibration file {calibration_file} does not exist. Cannot retrieve calibration.")
             return None
         
         return calibration.get_calibration(calibration_file)

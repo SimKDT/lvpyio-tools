@@ -1,6 +1,7 @@
 from enum import Enum, StrEnum
 from datetime import datetime
-import locale, warnings
+import locale
+import logging
 
 def _read_date(value: str) -> datetime | None:
     """
@@ -31,7 +32,7 @@ def _read_date(value: str) -> datetime | None:
                 # restoration fails, just proceed
                 pass
     except ValueError:
-        warnings.warn(f"Could not parse date from value '{value}'")
+        logging.warning(f"Could not parse date from value '{value}'")
         return None
 
 
@@ -67,14 +68,14 @@ def _read_set_type(value: str) -> SetType | None:
     try:
         value_int = int(value)
     except ValueError:
-        warnings.warn(f"Could not convert value '{value}' to int for SetType")
+        logging.warning(f"Could not convert value '{value}' to int for SetType")
         return None
     
     # try to convert to SetType
     try:
         return SetType(value_int)
     except ValueError:
-        warnings.warn(f"Unknown SetType value '{value_int}'")
+        logging.warning(f"Unknown SetType value '{value_int}'")
         return None
 
 class SetProperty(StrEnum):

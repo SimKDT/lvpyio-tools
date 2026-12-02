@@ -1,7 +1,7 @@
 r"""
 Provide utilities to parse and read properties from set files.
 """
-import warnings
+import logging
 from pathlib import Path
 from typing import Any
 
@@ -31,18 +31,18 @@ def read_property(key: str, value: str):
     try:
         prop = SetProperty(key)
     except ValueError:
-        warnings.warn(f"Unknown property '{key}' found in the set file.")
+        logging.warning(f"Unknown property '{key}' found in the set file.")
         return None, None
 
     # convert to type
     prop_type = property_types.get(prop, None)
     if prop_type is None:
-        warnings.warn(f"Unknown property '{key}' found in the set file.")
+        logging.warning(f"Unknown property '{key}' found in the set file.")
     else:
         try:
             value = prop_type(value)  # convert to the appropriate type
         except Exception as e:
-            warnings.warn(f"Error converting property '{key}' with value '{value}': {e}")
+            logging.warning(f"Error converting property '{key}' with value '{value}': {e}")
             return None, None
 
     return prop, value
