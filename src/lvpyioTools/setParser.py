@@ -31,18 +31,18 @@ def read_property(key: str, value: str):
     try:
         prop = SetProperty(key)
     except ValueError:
-        logging.warning(f"Unknown property '{key}' found in the set file.")
+        logging.debug(f"Unknown property '{key}' found in the set file.")
         return None, None
 
     # convert to type
     prop_type = property_types.get(prop, None)
     if prop_type is None:
-        logging.warning(f"Unknown property '{key}' found in the set file.")
+        logging.debug(f"Unknown property '{key}' found in the set file.")
     else:
         try:
             value = prop_type(value)  # convert to the appropriate type
         except Exception as e:
-            logging.warning(f"Error converting property '{key}' with value '{value}': {e}")
+            logging.debug(f"Error converting property '{key}' with value '{value}': {e}")
             return None, None
 
     return prop, value
