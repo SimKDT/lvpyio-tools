@@ -12,11 +12,9 @@ def _read_date(value: str) -> datetime | None:
     See:
     https://stackoverflow.com/questions/38303217/datetime-strptime-unexpected-behavior-locale-issue
 
-    Args:
-        value (str): The date string from the .set file.
+    :param value: The date string from the .set file.
 
-    Returns:
-        datetime | None: The corresponding datetime object, or ``None`` if parsing failed.
+    :return: The corresponding datetime object, or ``None`` if parsing failed.
     """
     try:
         # use 'C' locale to ensure parsing works regardless of system locale
@@ -58,11 +56,9 @@ def _read_set_type(value: str) -> SetType | None:
     """
     Convert a string value to a ``SetType`` enum member.
 
-    Args:
-        value (str): The string representation of the set type, which is expected to be an integer in string format.
+    :param value: The string representation of the set type, which is expected to be an integer in string format.
 
-    Returns:
-        SetType: The corresponding ``SetType`` enum member.
+    :return: The corresponding ``SetType`` enum member.
     """
     # convert to int
     try:

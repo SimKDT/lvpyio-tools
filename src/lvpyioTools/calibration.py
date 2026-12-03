@@ -23,11 +23,9 @@ def get_calibration(calibration_file: Path) -> Scales:
     """
     Get the calibration settings from the given calibration file which should be a XML file. Values are rounded to fit the calibration application of DaVis.
 
-    Args:
-        calibration_file (Path): Calibration file in XML format.
+    :param calibration_file: Calibration file in XML format.
 
-    Returns:
-        Scales: A ``Scales`` object containing the calibration settings for x, y, z, and i axes.
+    :return: A ``Scales`` object containing the calibration settings for x, y, z, and i axes.
     """
     # Read and parse the XML file
     tree = ET.parse(calibration_file)

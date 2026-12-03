@@ -39,16 +39,11 @@ def sanitize_set_path(path: Path | str) -> Path:
     This function ensures that the provided path points to a valid .set or .exp file.
     If a directory is provided, it attempts to find a .set or .exp file within that directory.
 
-    Args:
-        path (Path | str): The path to the .set or .exp file, or a set directory.
-
-    Raises:
-        FileNotFoundError: If the provided path does not exist or no .set or .exp file is found in the directory.
-        ValueError: If the provided file is not a .set or .exp file.
-        FileNotFoundError: If no .set or .exp file is found in the provided directory.
-
-    Returns:
-        Path: The sanitized path to the .set or .exp file.
+    :param path: The path to the .set or .exp file, or a set directory.
+    :raises FileNotFoundError: If the provided path does not exist or no .set or .exp file is found in the directory.
+    :raises ValueError: If the provided file is not a .set or .exp file.
+    :raises FileNotFoundError: If no .set or .exp file is found in the provided directory.
+    :return: The sanitized path to the .set or .exp file.
     """
     path = Path(path)
     if not path.exists():
@@ -87,22 +82,16 @@ class LVSet(): # numpydoc ignore=SA01
     2. frame (set[buffer_frame][frame_number])
     3. image (set[buffer_frame][frame_number].images[image_number])
 
-    Parameters
-    ----------
-        file (Path): The path to the .set file.
 
-    Examples
-    --------
+    >>> from pathlib import Path
+    >>> from lvpyioTools.set import LVSet
+    >>> 
+    >>> set_file = Path("example/example.set")
+    >>> with LVSet(set_file) as lvset:
+    >>>     lvset.show()
+    >>>     print(f"Number of frames in the set: {len(lvset)}")
 
-    .. code-block:: python
-
-        from pathlib import Path
-        from lvpyioTools.set import LVSet
-
-        set_file = Path("example/example.set")
-        with LVSet(set_file) as lvset:
-            lvset.show()
-            print(f"Number of frames in the set: {len(lvset)}")
+    :param file: The path to the .set file.
     """
     _set_cache: dict[Path, 'LVSet'] = {}
 
@@ -126,8 +115,7 @@ class LVSet(): # numpydoc ignore=SA01
         """
         Get the name of the set file without its extension.
 
-        Returns:
-            str: The stem of the set file.
+        :return: The stem of the set file.
         """
         return self.set_file.stem
 
@@ -146,8 +134,7 @@ class LVSet(): # numpydoc ignore=SA01
         """
         Context manager entry point.
 
-        Returns:
-            LVSet: The current instance of LVSet.
+        :return: The current instance of LVSet.
         """
         self.open()
         return self
@@ -168,8 +155,7 @@ class LVSet(): # numpydoc ignore=SA01
         """
         Check if the set is currently open.
 
-        Returns:
-            bool: True if the set is open, False otherwise.
+        :return: True if the set is open, False otherwise.
         """
         return self.set is not None
 
@@ -206,15 +192,12 @@ class LVSet(): # numpydoc ignore=SA01
         """
         Retrieve the folder of the set file, that is the file without the suffix ".set" or ".exp".
 
-        Args:
-            init (bool, optional): If True, the folder will be created if it does not exist. Defaults to True.
+        :param init: If True, the folder will be created if it does not exist. Defaults to True.
 
-        Raises:
-            FileNotFoundError: If the folder does not exist and ``init`` is False.
-            NotADirectoryError: If the path exists but is not a directory.
+        :raises FileNotFoundError: If the folder does not exist and ``init`` is False.
+        :raises NotADirectoryError: If the path exists but is not a directory.
 
-        Returns:
-            Path: The folder path corresponding to the set file.
+        :return: The folder path corresponding to the set file.
         """
         folder = self.set_file.with_suffix('')
         if not folder.exists():
@@ -232,8 +215,7 @@ class LVSet(): # numpydoc ignore=SA01
         """
         Retrieve parent set holding this current set if exists. If the current set is an experiment set, it has no parent and this method will return None.
 
-        Returns:
-            LVSet | None: The parent set if it exists, otherwise None.
+        :return: The parent set if it exists, otherwise None.
         """
         isParent = self.is_experiment()
         if isParent:
@@ -256,11 +238,9 @@ class LVSet(): # numpydoc ignore=SA01
         """
         Retrieve the experiment set holding this current set if exists.
 
-        Args:
-            max_iteration (int, optional): Maximum number of iterations to search for the experiment set. Defaults to 100.
+        :param max_iteration: Maximum number of iterations to search for the experiment set. Defaults to 100.
 
-        Returns:
-            LVSet | None: The experiment set if it exists, otherwise None.
+        :return: The experiment set if it exists, otherwise None.
         """
         current_set = self
         iteration = 0
@@ -280,8 +260,7 @@ class LVSet(): # numpydoc ignore=SA01
         """
         Retrieve all child sets of the current set.
 
-        Returns:
-            list[LVSet]: A list of child sets.
+        :return: A list of child sets.
         """
         children = []
         set_dir = self.get_folder()
@@ -300,11 +279,9 @@ class LVSet(): # numpydoc ignore=SA01
 
         A mask is a specifically named set file "MASK.set" inside the set folder. Using some operations you can apply that mask on your current set from within DaVis.
 
-        Args:
-            init (bool, optional): Whether to create the mask set if it does not exist. Defaults to False.
+        :param init: Whether to create the mask set if it does not exist. Defaults to False.
 
-        Returns:
-            LVSet | None: The mask set if it exists or is created, otherwise None.
+        :return: The mask set if it exists or is created, otherwise None.
         """
         folder = self.get_folder()
         mask_set = folder / "MASK.set"
@@ -318,8 +295,7 @@ class LVSet(): # numpydoc ignore=SA01
         """
         Create a new mask set for the current set if it does not already exist.
 
-        Returns:
-            LVSet: The newly created or existing mask set.
+        :return: The newly created or existing mask set.
         """
         folder = self.get_folder()
         mask_set = folder / "MASK.set"
@@ -331,8 +307,7 @@ class LVSet(): # numpydoc ignore=SA01
         """
         Retrieve the calibration settings from the experiment set if it exists.
 
-        Returns:
-            Scales | None: The calibration settings if they exist, otherwise None.
+        :return: The calibration settings if they exist, otherwise None.
         """
         experiment = self.get_experiment()
         if experiment is None:
@@ -354,11 +329,9 @@ class LVSet(): # numpydoc ignore=SA01
         """
         Return the number of frames in the set.
         
-        Returns:
-            int: The number of frames in the set.
+        :return: The number of frames in the set.
 
-        Raises:
-            RuntimeError: Set is not open.
+        :raises RuntimeError: Set is not open.
         """
         if self.set is None:
             raise RuntimeError("Set is not open. Please call 'open()' before accessing the length.")
@@ -375,8 +348,7 @@ class LVSet(): # numpydoc ignore=SA01
         """
         Read the set file and return its properties as a dictionary.
 
-        Returns:
-            dict[SetProperty, Any]: A dictionary containing the set properties and their values.
+        :return: A dictionary containing the set properties and their values.
         """
         return setParser.read(self.set_file)
 
@@ -391,15 +363,12 @@ class LVSet(): # numpydoc ignore=SA01
         """
         Get a specific buffer from the set.
 
-        Args:
-            buffer_frame (int): The index of the buffer frame to retrieve.
+        :param buffer_frame: The index of the buffer frame to retrieve.
 
-        Raises:
-            RuntimeError: Set is not open.
-            IndexError: Buffer frame index is out of range.
+        :raises RuntimeError: Set is not open.
+        :raises IndexError: Buffer frame index is out of range.
 
-        Returns:
-            Buffer: The requested buffer object.
+        :return: The requested buffer object.
         """
         # verify set is open
         if self.set is None:
@@ -429,12 +398,10 @@ class LVSet(): # numpydoc ignore=SA01
         """
         Get a specific frame from a buffer in the set.
 
-        Args:
-            buffer_frame (int): The index of the buffer frame to retrieve the frame from.
-            frame_number (int, optional): The index of the frame within the buffer. Defaults to 0.
+        :param buffer_frame: The index of the buffer frame to retrieve the frame from.
+        :param frame_number: The index of the frame within the buffer. Defaults to 0.
 
-        Returns:
-            LVFrame: The requested frame object.
+        :return: The requested frame object.
         """
         frames = self.get_frames(buffer_frame)
         if frame_number < 0 or frame_number >= len(frames):
@@ -447,13 +414,11 @@ class LVSet(): # numpydoc ignore=SA01
         """
         Get a specific image from a frame in a buffer in the set.
 
-        Args:
-            buffer_frame (int): The index of the buffer frame to retrieve the image from.
-            frame_number (int, optional): The index of the frame within the buffer. Defaults to 0.
-            image_number (int, optional): The index of the image within the frame. Defaults to 0.
+        :param buffer_frame: The index of the buffer frame to retrieve the image from.
+        :param frame_number: The index of the frame within the buffer. Defaults to 0.
+        :param image_number: The index of the image within the frame. Defaults to 0.
 
-        Returns:
-            Image: The requested image object.
+        :return: The requested image object.
         """
         frame = self.get_frame(buffer_frame, frame_number)
         return frame.get(image_number)

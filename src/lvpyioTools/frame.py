@@ -26,8 +26,7 @@ class LVFrame():
         """
         Update the current frame with a new frame. Notably used for performance reasons to not create a new LVFrame object for each frame in a set.
 
-        Args:
-            new_frame (ImageFrame): The new frame to update with.
+        :param new_frame: The new frame to update with.
         """
         self.frame = new_frame
 
@@ -41,8 +40,7 @@ class LVFrame():
         """
         Get the images and masks shapes.
 
-        Returns:
-            tuple: A tuple containing the shapes of the images and masks.
+        :return: A tuple containing the shapes of the images and masks.
         """
         return self.frame.shape
 
@@ -50,14 +48,11 @@ class LVFrame():
         """
         Read the image data from a specific frame and image number.
 
-        Args:
-            image_number (int, optional): The index of the image to retrieve. Defaults to 0.
+        :param image_number: The index of the image to retrieve. Defaults to 0.
 
-        Raises:
-            IndexError: If the image_number is out of range.
+        :raises IndexError: If the image_number is out of range.
 
-        Returns:
-            numpy.ndarray: The image data as a NumPy array.
+        :return: The image data as a NumPy array.
         """
         if image_number < 0 or image_number >= len(self.frame.images):
             raise IndexError(f"Image number {image_number} is out of range. Available images: 0 to {len(self.frame.images)-1}.")
@@ -70,8 +65,7 @@ class LVFrame():
         """
         Display the image data from a specific frame and image number using the default image viewer.
 
-        Args:
-            image_number (int, optional): The index of the image to display. Defaults to 0.
+        :param image_number: The index of the image to display. Defaults to 0.
         """
         image_data = self.get(image_number)
         fig, ax = plt.subplots()
@@ -96,8 +90,7 @@ class LVFrame():
         - ``unit``: The unit of the scale (mm, counts, etc.)
         - ``description``: Mostly just empty
 
-        Returns:
-            Scales: A ``Scales`` object containing the scale information for the frame.
+        :return: A ``Scales`` object containing the scale information for the frame.
         """
         return self.frame.scales
 
@@ -105,11 +98,9 @@ class LVFrame():
         """
         Get a specific attribute from the frame.
 
-        Args:
-            attribute (FrameAttribute): The attribute to retrieve.
+        :param attribute: The attribute to retrieve.
         
-        Returns:
-            Any: The value of the requested attribute, or ``None`` if the attribute is not found in the frame.
+        :return: The value of the requested attribute, or ``None`` if the attribute is not found in the frame.
         """
         return self.frame.attributes.get(attribute.value, None)
     
@@ -117,11 +108,9 @@ class LVFrame():
         """
         Get the maximum intensity of the pixel values from the frame.
 
-        Raises:
-            ValueError: If the CAMERA_MAX_INTENSITY attribute is not found or is invalid.
+        :raises ValueError: If the CAMERA_MAX_INTENSITY attribute is not found or is invalid.
 
-        Returns:
-            float: The maximum intensity value of the pixel values from the frame.
+        :return: The maximum intensity value of the pixel values from the frame.
         """
         max_intensity = self.get_attribute(FrameAttribute.CAMERA_MAX_INTENSITY)
         if max_intensity is not None:

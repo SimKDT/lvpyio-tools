@@ -21,12 +21,10 @@ def read_property(key: str, value: str):
     """
     Read a property from the set file and convert it to the appropriate type and property key.
 
-    Args:
-        key (str): The property key from the set file.
-        value (str): The property value from the set file.
+    :param key: The property key from the set file.
+    :param value: The property value from the set file.
 
-    Returns:
-        tuple[SetProperty | None, Any]: A tuple containing the property key as a ``SetProperty`` enum member (or ``None`` if unknown) and the converted property value (or ``None`` if conversion failed).
+    :return: A tuple containing the property key as a ``SetProperty`` enum member (or ``None`` if unknown) and the converted property value (or ``None`` if conversion failed).
     """
     try:
         prop = SetProperty(key)
@@ -51,11 +49,9 @@ def read(file: Path) -> dict[SetProperty, Any]:
     """
     Read the contents of a set file and extract its properties.
 
-    Args:
-        file (Path): The path to the file to read.
+    :param file: The path to the file to read.
 
-    Returns:
-        dict[SetProperty, Any]: A dictionary containing the set properties and their values.
+    :return: A dictionary containing the set properties and their values.
     """
     if not is_set_file(file):
         raise ValueError(f"The file '{file}' is not a valid .set file.")
